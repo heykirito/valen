@@ -137,6 +137,9 @@ const heartInterval = 50; // milliseconds between hearts
 document.addEventListener('mousemove', (e) => {
     const currentTime = Date.now();
 
+    // Create glitter particles more frequently for continuous trail
+    createGlitterParticles(e.pageX, e.pageY);
+
     // Throttle heart creation
     if (currentTime - lastHeartTime < heartInterval) {
         return;
@@ -165,9 +168,43 @@ document.addEventListener('mousemove', (e) => {
     }, 2000);
 });
 
+// Function to create glitter particles
+function createGlitterParticles(x, y) {
+    // Create 3-5 glitter particles per cursor position
+    const particleCount = Math.floor(Math.random() * 3) + 3;
+
+    for (let i = 0; i < particleCount; i++) {
+        const glitter = document.createElement('div');
+        glitter.className = `glitter-particle variant-${Math.floor(Math.random() * 4)}`;
+
+        // Random offset around cursor position
+        const offsetX = (Math.random() - 0.5) * 30;
+        const offsetY = (Math.random() - 0.5) * 30;
+
+        glitter.style.left = (x + offsetX) + 'px';
+        glitter.style.top = (y + offsetY) + 'px';
+
+        // Random size variation
+        const size = Math.random() * 3 + 2;
+        glitter.style.width = size + 'px';
+        glitter.style.height = size + 'px';
+
+        document.body.appendChild(glitter);
+
+        // Remove after animation
+        setTimeout(() => {
+            glitter.remove();
+        }, 1500);
+    }
+}
+
 // Also create hearts on touch for mobile
 document.addEventListener('touchmove', (e) => {
     const currentTime = Date.now();
+    const touch = e.touches[0];
+
+    // Create glitter particles
+    createGlitterParticles(touch.pageX, touch.pageY);
 
     if (currentTime - lastHeartTime < heartInterval) {
         return;
@@ -175,7 +212,6 @@ document.addEventListener('touchmove', (e) => {
 
     lastHeartTime = currentTime;
 
-    const touch = e.touches[0];
     const heart = document.createElement('div');
     heart.className = 'heart-trail';
     heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];

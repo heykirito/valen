@@ -501,3 +501,49 @@ body {
         transform: translateY(60px) scale(0.3) rotate(360deg);
     }
 }
+
+/* Glitter Trail Effect */
+.glitter-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff, #ffd700);
+    box-shadow: 0 0 6px #ffd700, 0 0 12px #ff69b4;
+    animation: glitterFade 1.5s ease-out forwards;
+    user-select: none;
+}
+
+.glitter-particle.variant-1 {
+    background: radial-gradient(circle, #fff, #ff69b4);
+    box-shadow: 0 0 6px #ff69b4, 0 0 12px #ffd700;
+}
+
+.glitter-particle.variant-2 {
+    background: radial-gradient(circle, #fff, #f093fb);
+    box-shadow: 0 0 6px #f093fb, 0 0 12px #fff;
+}
+
+.glitter-particle.variant-3 {
+    background: radial-gradient(circle, #fff, #a8edea);
+    box-shadow: 0 0 6px #a8edea, 0 0 12px #f093fb;
+}
+
+@keyframes glitterFade {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.2) translateY(-5px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.3) translateY(10px);
+    }
+}
