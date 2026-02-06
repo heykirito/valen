@@ -19,24 +19,6 @@ const noMessages = [
 
 let noClickCount = 0;
 
-// Function to get random position for the "No" button
-function getRandomPosition() {
-    const windowWidth = window.innerWidth;
-    const windowHeight = window.innerHeight;
-    const btnWidth = noBtn.offsetWidth;
-    const btnHeight = noBtn.offsetHeight;
-
-    // Calculate safe boundaries (with some padding)
-    const maxX = windowWidth - btnWidth - 20;
-    const maxY = windowHeight - btnHeight - 20;
-
-    // Generate random position
-    const randomX = Math.max(20, Math.random() * maxX);
-    const randomY = Math.max(20, Math.random() * maxY);
-
-    return { x: randomX, y: randomY };
-}
-
 // Function to move "No" button
 function moveNoButton() {
     if (noClickCount < noMessages.length) {
@@ -45,15 +27,41 @@ function moveNoButton() {
         subText.style.color = '#f5576c';
         subText.style.fontWeight = '600';
 
-        // Add moving class for fixed positioning
+        // Add moving class for fixed positioning FIRST
         noBtn.classList.add('moving');
 
-        // Get random position
-        const position = getRandomPosition();
+        // Force a reflow to ensure dimensions are calculated correctly
+        void noBtn.offsetHeight;
+
+        // Get viewport dimensions
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+
+        // Get button dimensions (after it's been set to fixed position)
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        // Calculate safe boundaries with padding
+        const padding = 20;
+        const minX = padding;
+        const minY = padding;
+        const maxX = window.innerWidth - btnWidth;
+        const maxY = window.innerHeight - btnHeight;
+
+        // Debug logging
+        console.log('Viewport:', viewportWidth, 'x', viewportHeight);
+        console.log('Button size:', btnWidth, 'x', btnHeight);
+        console.log('Boundaries - X:', minX, 'to', maxX, '| Y:', minY, 'to', maxY);
+
+        // Clamp to ensure button stays in viewport
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        console.log('Final position:', randomX, randomY);
 
         // Move button with smooth transition
-        noBtn.style.left = position.x + 'px';
-        noBtn.style.top = position.y + 'px';
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
 
         noClickCount++;
 
@@ -73,16 +81,13 @@ function moveNoButton() {
     }
 }
 
-// Event listener for "No" button (on hover for better UX)
-noBtn.addEventListener('mouseenter', moveNoButton);
-
-// Also handle click for touch devices
+// Event listener for "No" button - only on click
 noBtn.addEventListener('click', (e) => {
     e.preventDefault();
     moveNoButton();
 });
 
-// Prevent touch on mobile
+// Also handle touch for mobile devices
 noBtn.addEventListener('touchstart', (e) => {
     e.preventDefault();
     moveNoButton();

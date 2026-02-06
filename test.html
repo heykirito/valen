@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Moving Button</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button {
+      position: absolute;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      
+      transition: left 0.6s ease-in-out, top 0.6s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="moveBtn">Click Me</button>
+
+  <script>
+    const btn = document.getElementById("moveBtn");
+    
+    btn.style.left = "0px";
+    btn.style.top = "0px";
+
+    btn.addEventListener("click", () => {
+      const btnWidth = btn.offsetWidth;
+      const btnHeight = btn.offsetHeight;
+
+      const maxX = window.innerWidth - btnWidth;
+      const maxY = window.innerHeight - btnHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      btn.style.left = `${randomX}px`;
+      btn.style.top = `${randomY}px`;
+    });
+  </script>
+
+</body>
+</html>
